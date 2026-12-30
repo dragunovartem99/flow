@@ -21,7 +21,8 @@ Config example (.flow.json supports // and /* */ comments):
   {
     "session": "my-app",
     "windows": [
-      { "name": "editor", "command": "nvim ." },
+      { "name": "nvim", "command": "nvim ." },
+      { "name": "pi", "command": "pi" },
       { "name": "dev", "command": "npm run dev" },
       { "name": "work", "layout": "main-vertical", "panes": [
         { "command": "npm test -- --watch" },
@@ -30,5 +31,5 @@ Config example (.flow.json supports // and /* */ comments):
     ]
   }
 
-Without a config file, flow opens editor (nvim), dev (if package.json has a dev
-script) and shell windows in the current directory.`;
+Without a config file, flow opens nvim and pi windows (plus dev with npm run dev
+if package.json has a dev script) in the current directory.`;

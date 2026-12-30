@@ -73,7 +73,18 @@ describe("loadConfig overrides and defaults", () => {
 		const loaded = loadConfig({ cwd: dir });
 		expect(loaded.filePath).toBeNull();
 		expect(loaded.config.session).toBe("my-project");
-		expect(loaded.config.windows?.map((w) => w.name)).toEqual(["editor", "dev", "shell"]);
+		expect(loaded.config.windows?.map((w) => w.name)).toEqual(["nvim", "pi", "dev"]);
 		expect(loadConfig({ cwd: dir, session: "override" }).config.session).toBe("override");
+	});
+
+	it("omits the dev window by default when package.json has no dev script", () => {
+		const dir = makeTempDir();
+		fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ scripts: {} }));
+
+		const loaded = loadConfig({ cwd: dir });
+		expect(loaded.config.windows).toEqual([
+			{ name: "nvim", command: "nvim ." },
+			{ name: "pi", command: "pi" },
+		]);
 	});
 });

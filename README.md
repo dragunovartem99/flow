@@ -43,7 +43,7 @@ flow
 ```
 
 - If `.flow.json` (or `flow.config.json` / `package.json#flow`) exists in the current or a parent directory, Flow uses it. Old `0.1.x` configs work unchanged.
-- Without a config file, Flow creates a session named after the directory with `editor` (`nvim .`), `dev` (`npm run dev` if `package.json` has a `dev` script) and `shell` windows.
+- Without a config file, Flow creates a session named after the directory with `nvim` (`nvim .`), `pi` (`pi`) and, if `package.json` has a `dev` script, `dev` (`npm run dev`) windows — no plain shell window.
 - If the session is already running, Flow attaches to it instead of duplicating windows. Pass `--fresh` to recreate it from config.
 
 To generate a config file:
@@ -65,7 +65,8 @@ flow init
     // Optional base directory for all windows, relative to this file
     "root": ".",
     "windows": [
-        { "name": "editor", "command": "nvim ." },
+        { "name": "nvim", "command": "nvim ." },
+        { "name": "pi", "command": "pi" },
         {
             "name": "dev",
             "command": "npm run dev -- --host",

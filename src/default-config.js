@@ -26,11 +26,13 @@ export function defaultWindows(root) {
 	const dev = "dev" in scripts ? scripts.dev : undefined;
 
 	/** @type {import("./types.js").RawWindow[]} */
-	const windows = [{ name: "editor", command: "nvim ." }];
+	const windows = [
+		{ name: "nvim", command: "nvim ." },
+		{ name: "pi", command: "pi" },
+	];
 	if (typeof dev === "string" && dev.trim() !== "") {
 		windows.push({ name: "dev", command: "npm run dev" });
 	}
-	windows.push({ name: "shell" });
 
 	return windows;
 }
