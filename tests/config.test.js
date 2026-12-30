@@ -73,7 +73,7 @@ describe("loadConfig overrides and defaults", () => {
 		const loaded = loadConfig({ cwd: dir });
 		expect(loaded.filePath).toBeNull();
 		expect(loaded.config.session).toBe("my-project");
-		expect(loaded.config.windows?.map((w) => w.name)).toEqual(["nvim", "pi", "dev"]);
+		expect(loaded.config.windows?.map((w) => w.name)).toEqual(["dev", "nvim", "pi"]);
 		expect(loadConfig({ cwd: dir, session: "override" }).config.session).toBe("override");
 	});
 

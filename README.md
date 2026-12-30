@@ -43,7 +43,7 @@ flow
 ```
 
 - If `.flow.json` (or `flow.config.json` / `package.json#flow`) exists in the current or a parent directory, Flow uses it. Old `0.1.x` configs work unchanged.
-- Without a config file, Flow creates a session named after the directory with `nvim` (`nvim .`), `pi` (`pi`) and, if `package.json` has a `dev` script, `dev` (`npm run dev`) windows — no plain shell window.
+- Without a config file, Flow creates a session named after the directory with `dev` (`npm run dev`, if `package.json` has a `dev` script), `nvim` (`nvim .`) and `pi` (`pi`) windows in that order — no plain shell window.
 - If the session is already running, Flow attaches to it instead of duplicating windows. Pass `--fresh` to recreate it from config.
 
 To generate a config file:
@@ -65,14 +65,14 @@ flow init
     // Optional base directory for all windows, relative to this file
     "root": ".",
     "windows": [
-        { "name": "nvim", "command": "nvim ." },
-        { "name": "pi", "command": "pi" },
         {
             "name": "dev",
             "command": "npm run dev -- --host",
             "cwd": "packages/frontend",
             "env": { "PORT": "5173" },
         },
+        { "name": "nvim", "command": "nvim ." },
+        { "name": "pi", "command": "pi" },
         {
             "name": "work",
             // Any tmux layout, e.g. main-vertical, tiled, even-horizontal. Defaults to tiled for multiple panes.

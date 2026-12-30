@@ -43,9 +43,9 @@ describe("runCli basic commands", () => {
 		const first = runInDir(dir, ["init"]);
 		expect(first.code).toBe(0);
 		expect(JSON.parse(fs.readFileSync(path.join(dir, ".flow.json"), "utf8")).windows).toEqual([
+			{ name: "dev", command: "npm run dev" },
 			{ name: "nvim", command: "nvim ." },
 			{ name: "pi", command: "pi" },
-			{ name: "dev", command: "npm run dev" },
 		]);
 
 		const pkg = fs.readFileSync(path.join(dir, "package.json"), "utf8");
