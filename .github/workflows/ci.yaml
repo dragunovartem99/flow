@@ -10,4 +10,4 @@ jobs:
         with:
             setup: node
             runner: npm run
-            checks: '["format:check", "lint:check"]'
+            checks: '["format:check", "types:check", "lint:check", "test", "build"]'
